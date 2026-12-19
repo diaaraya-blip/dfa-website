@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DFA, Diaa Abu Rayya</title>
+<meta name="claude:search" content="A personal brand website for a UAE real estate marketer, DFA Business Development. It explains UAE property market value with official transaction figures for Abu Dhabi, Dubai, Sharjah, Ras Al Khaimah and Umm Al Quwain, key areas and projects, and price changes. Black and gold design with WhatsApp and email contact.">
+<meta name="description" content="Diaa Abu Rayya, DFA Business Development: UAE real estate marketing with official market data for Abu Dhabi, Dubai, Sharjah, Ras Al Khaimah and Umm Al Quwain.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--hf:Cinzel,Georgia,serif;--hw:500;color-scheme:light dark;--bg:light-dark(#F7F5EF,#060706);--panel:light-dark(#FFFFFF,#0F110C);--ink:light-dark(#15160F,#F1EEE6);--mute:light-dark(#555447,#B9B4A6);--faint:light-dark(#6E6C5E,#8C887C);--gold:light-dark(#7E5F22,#D4AF63);--goldbg:#D4AF63;--olive:light-dark(#4E5A22,#9DB061);--line:light-dark(#DCD8CB,#2A2E1C);--track:light-dark(#E9E5D8,#1C2014)}
+:root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Cinzel,Georgia,serif;font-weight:500;line-height:1.1;margin:0}
+a{color:var(--gold)}a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 clamp(16px,4vw,32px)}
+.scroll{overflow-x:auto}html{scroll-padding-top:72px;scroll-behavior:smooth}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;font-weight:600;font-size:15px;text-decoration:none;border:1px solid var(--goldbg)}
+.btn.solid{background:var(--goldbg);color:#060706}.btn.ghost{color:var(--ink);border-color:var(--olive)}
+.src{font-size:13px;color:var(--faint);margin:14px 0 0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:20px;min-height:68px}
+.brand{display:flex;align-items:baseline;gap:12px;text-decoration:none;color:var(--ink);flex:none}
+.brand b{font-family:Cinzel,serif;font-weight:600;font-size:24px;letter-spacing:2px;color:var(--gold)}
+.brand span{font-size:14px;color:var(--mute)}
+nav.scroll{display:flex;gap:22px;flex:1;justify-content:center;white-space:nowrap;font-size:14px}
+nav a{flex:none;color:var(--mute);text-decoration:none;padding:12px 0}nav a:hover{color:var(--gold)}
+.bar .btn{min-height:44px;padding:0 18px;flex:none}
+@media(max-width:860px){.bar{flex-wrap:wrap;gap:4px 16px;padding-top:10px}nav.scroll{order:3;flex-basis:100%;justify-content:flex-start}.bar .btn{margin-left:auto}}
+</style>
+<header>
+<div class="wrap bar">
+<a class="brand" href="#top"><b>DFA</b><span>Diaa Abu Rayya</span></a>
+<nav class="scroll" aria-label="Sections">
+<a href="#why">Why the UAE</a><a href="#golden-visa" style="color:var(--gold)">Golden Visa</a><a href="#how">What I do</a><a href="#areas" style="color:var(--gold)">Area guides</a><a href="#abu-dhabi">Abu Dhabi</a><a href="#dubai">Dubai</a><a href="#sharjah">Sharjah</a><a href="#rak">Ras Al Khaimah</a><a href="#uaq">Umm Al Quwain</a><a href="#ajman">Ajman</a><a href="#developers">Developers</a><a href="#follow">Follow me</a><a href="#contact">Contact</a><a href="ar.html" lang="ar" style="color:var(--gold);font-weight:600">العربية</a>
+</nav>
+<a class="btn solid wa" href="https://wa.me/971585885603?text=Hi%20Diaa%2C%20I%27d%20like%20to%20talk%20about%20UAE%20property.">WhatsApp</a>
+</div>
+</header>
+
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:center;padding-block:clamp(40px,7vw,88px)}
+.hero h1{font-size:clamp(34px,5vw,54px);line-height:1.1}
+.hero p{font-size:18px;color:var(--mute);max-width:560px;margin:22px 0 0}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.hero figure{margin:0;justify-self:end;width:100%;max-width:380px}.hero figure img{width:100%;aspect-ratio:2/3;object-fit:cover;object-position:50% 0;display:block;border:1px solid var(--line)}.hero figcaption{font-size:14px;color:var(--mute);margin-top:10px}.hero figcaption b{color:var(--gold);font-weight:600}
+.who{font-size:14px;color:var(--olive);margin:0 0 16px;font-weight:500}
+@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}.hero figure{justify-self:start;max-width:340px}}
+</style>
+<main id="top">
+<section class="wrap hero">
+<div>
+<p class="who">DFA Business Development · UAE real estate marketing</p>
+<h1>From Abu Dhabi to Ras Al Khaimah, see where property value is growing.</h1>
+<p>I'm Diaa Abu Rayya. I market UAE real estate to investors who want the facts first: official transaction figures, price trends by area, and the projects behind them.</p>
+<div class="cta">
+<a class="btn solid wa" href="https://wa.me/971585885603?text=Hi%20Diaa%2C%20I%27d%20like%20to%20talk%20about%20UAE%20property.">Book a market call on WhatsApp</a>
+<a class="btn ghost" href="#golden-visa">Ask about the Golden Visa</a><a class="btn ghost" href="#why">See the data</a>
+</div>
+</div>
+<figure><img src="portrait.jpg" alt="Diaa Abu Rayya"><figcaption><b>Diaa Abu Rayya</b> · Founder, DFA Business Development</figcaption></figure>
+</section>
+
+<style>
+.band{border-top:1px solid var(--line);padding-block:clamp(44px,6vw,72px)}
+.band h2{font-size:clamp(28px,3.6vw,40px)}
+.lead{font-size:17px;color:var(--mute);max-width:720px;margin:14px 0 0}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:32px}
+.stat{background:var(--panel);border:1px solid var(--line);padding:24px}
+.stat small{display:block;font-size:13px;color:var(--olive);font-weight:600}
+.stat strong{display:block;font-family:Cinzel,serif;font-weight:500;font-size:clamp(30px,3.4vw,40px);color:var(--gold);margin:8px 0 4px;line-height:1.1}
+.stat span{font-size:14px;color:var(--mute)}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:28px;margin-top:40px}
+.facts div{border-top:1px solid var(--olive);padding-top:14px}
+.facts b{display:block;font-size:22px;font-family:Cinzel,serif;font-weight:500;color:var(--ink)}
+.facts p{margin:6px 0 0;font-size:15px;color:var(--mute)}
+</style>
+<section class="band" id="why">
+<div class="wrap">
+<h2>2025 was a record year across the UAE</h2>
+<p class="lead">Transaction value grew in every emirate covered here, by official figures. Dubai, Abu Dhabi and Sharjah each set all-time records, with more buyers from more countries.</p>
+<div class="stats">
+<div class="stat"><small>Dubai</small><strong>AED 917bn</strong><span>270,328 transactions · up 20% on 2024</span></div>
+<div class="stat"><small>Abu Dhabi</small><strong>AED 142bn</strong><span>42,814 transactions · up 44% in value</span></div>
+<div class="stat"><small>Sharjah</small><strong>AED 65.6bn</strong><span>132,659 transactions · up 64% in value</span></div>
+<div class="stat"><small>Ras Al Khaimah</small><strong>AED 18bn+</strong><span>5,269 transactions · up 25% in value</span></div>
+</div>
+<div class="facts">
+<div><b>193,100 investors</b><p>Unique property investors in Dubai in 2025, up from 156,149 in 2024.</p></div>
+<div><b>AED 8.2bn</b><p>Foreign direct investment in Abu Dhabi real estate in 2025, up 13%.</p></div>
+<div><b>129 nationalities</b><p>Investors in Sharjah real estate in 2025, up from 120 the year before.</p></div>
+</div>
+<p class="src">Total transaction value, including sales and mortgages. Sources: Dubai Land Department, Abu Dhabi Real Estate Centre, Sharjah Real Estate Registration Department, Ras Al Khaimah Municipality (full list at the bottom of this page).</p>
+</div>
+</section>
+
+<style>
+.visa{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin-top:32px}
+.vc{background:var(--panel);border:1px solid var(--line);padding:26px;display:flex;flex-direction:column;gap:10px}
+.vc.gold{border-color:var(--goldbg)}
+.vc small{font-size:13px;color:var(--olive);font-weight:600}
+.vc strong{font-family:var(--hf);font-weight:var(--hw);font-size:clamp(30px,3.4vw,40px);color:var(--gold);line-height:1.15}
+.vc ul{margin:0;padding-inline-start:18px;font-size:15px;color:var(--mute)}
+.vc li{margin-bottom:6px}
+.ask{display:flex;flex-wrap:wrap;align-items:center;gap:16px 24px;margin-top:28px;padding:24px;border:1px solid var(--goldbg);background:var(--panel)}
+.ask p{margin:0;flex:1 1 320px;font-size:17px}
+</style>
+<section class="band" id="golden-visa">
+<div class="wrap">
+<h2>Property that comes with residency</h2>
+<p class="lead">Buying property in the UAE can also give you and your family residency. Ask me which route fits your budget, and I'll explain it before you buy.</p>
+<div class="visa"><div class="vc gold"><small>10-year Golden Visa</small><strong>AED 2 million</strong><ul><li>Total property value of AED 2 million or more</li><li>Several properties can be combined to reach it</li><li>In Dubai, off-plan and mortgaged property can qualify</li><li>Renewable, and can include your spouse and children</li></ul></div><div class="vc"><small>2-year Property Investor Visa · Dubai</small><strong>No minimum</strong><ul><li>No minimum value for a sole owner, since May 2026</li><li>Joint owners need a share of at least AED 400,000 each</li><li>Needs a title deed, so off-plan qualifies after handover</li><li>Renewable while you own the property, and can include family</li></ul></div><div class="vc"><small>5-year Retirement Visa</small><strong>AED 1 million</strong><ul><li>For investors aged 55 or over</li><li>Property worth at least AED 1 million</li><li>One of several routes, alongside savings or income</li></ul></div></div>
+<div class="ask"><p>Thinking about the Golden Visa or the investor visa? Ask me which property and budget fit your goal.</p><a class="btn solid wa" href="https://wa.me/971585885603?text=Hi%20Diaa%2C%20I%27d%20like%20to%20ask%20about%20the%20UAE%20Golden%20Visa%20through%20property.">Ask about the Golden Visa</a></div>
+<p class="src">Rules differ by emirate and can change. Every application is approved by the government authorities (Dubai Land Department, GDRFA or ICP), not by DFA. Confirm the current conditions when you apply.</p>
+</div>
+</section>
+<style>
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-top:32px;counter-reset:s}
+.steps div{background:var(--panel);border:1px solid var(--line);padding:24px}
+.steps h3{font-size:20px;color:var(--gold)}
+.steps p{margin:10px 0 0;font-size:15px;color:var(--mute)}
+</style>
+<section class="band" id="how">
+<div class="wrap">
+<h2>What real estate marketing should do for you</h2>
+<p class="lead">Good property marketing is not a brochure. It puts the market in front of you clearly, so you can judge an opportunity yourself. That is how I work.</p>
+<div class="steps">
+<div><h3>Read the market</h3><p>Official transaction data by emirate and by area, so you see where money is actually moving.</p></div>
+<div><h3>Shortlist with purpose</h3><p>Projects matched to your budget, your goal (rental income, capital growth or a home) and your timeline.</p></div>
+<div><h3>Check the developer</h3><p>Track record, delivery history, escrow registration and the real cost of each payment plan.</p></div>
+<div><h3>Stay through handover</h3><p>Coordination with the developer and licensed UAE partners until the property is registered in your name.</p></div>
+</div>
+</div>
+</section>
+
+<style>
+.em{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,56px);margin-top:28px}
+@media(max-width:860px){.em{grid-template-columns:minmax(0,1fr)}}
+.em h3{font-size:18px;margin-bottom:16px;color:var(--ink)}
+.rows{display:flex;flex-direction:column;gap:12px}
+.row{display:grid;grid-template-columns:3.2em minmax(0,1fr) 6.5em;gap:12px;align-items:center;font-size:14px}
+.row i{display:block;height:12px;background:var(--track)}.row i span{display:block;height:12px;background:var(--goldbg)}
+.row em{font-style:normal;text-align:end;color:var(--mute)}.row.now em{color:var(--gold);font-weight:600}
+.areas{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.area{background:var(--panel);border:1px solid var(--line);padding:18px}
+.area small{display:block;font-size:14px;color:var(--mute)}
+.area strong{display:block;font-family:Cinzel,serif;font-weight:500;font-size:30px;color:var(--gold);line-height:1.15;margin-top:4px}
+.area span{display:block;font-size:13px;color:var(--faint)}
+.proj{margin:28px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:0 28px}
+.proj li{border-top:1px solid var(--line);padding:14px 0;font-size:15px;color:var(--mute)}
+.proj b{color:var(--ink);font-weight:600}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-top:28px}
+.card{background:var(--panel);border:1px solid var(--line);display:flex;flex-direction:column}
+.card img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block}
+.card div{padding:18px 20px 20px}
+.card h4{font-family:Cinzel,Georgia,serif;font-size:19px;font-weight:500;margin:0;line-height:1.2}
+.card small{display:block;color:var(--olive);font-size:13px;font-weight:600;margin-top:6px}
+.card p{margin:8px 0 0;font-size:14px;color:var(--mute)}
+.loc{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:16px;font-size:14px}
+.loc a{color:var(--olive);font-weight:500}
+</style>
+
+<section class="band" id="abu-dhabi">
+<div class="wrap">
+<h2>Abu Dhabi</h2>
+<p class="lead">The capital's market has grown fast on the back of island destinations: Saadiyat for culture and beachfront, Yas for leisure, and Al Reem as the highest-volume apartment market.</p>
+<div class="loc"><a href="https://maps.google.com/?q=Saadiyat+Island+Abu+Dhabi">Saadiyat Island on the map</a><a href="https://maps.google.com/?q=Yas+Island+Abu+Dhabi">Yas Island</a><a href="https://maps.google.com/?q=Al+Reem+Island+Abu+Dhabi">Al Reem Island</a></div>
+<div class="em">
+<div><h3>Total transaction value, AED bn</h3>
+<div class="rows">
+<div class="row"><span>2023</span><i><span style="width:61%"></span></i><em>87.1</em></div>
+<div class="row"><span>2024</span><i><span style="width:68%"></span></i><em>96.2</em></div>
+<div class="row now"><span>2025</span><i><span style="width:100%"></span></i><em>142 · +63%</em></div>
+</div>
+<p class="src">2026 so far: AED 155bn in January to August, already above all of 2025. Source: ADREC.</p></div>
+<div><h3>Average price change, 2025 vs 2024</h3>
+<div class="areas">
+<div class="area"><small>Yas Island · apartments</small><strong>+18%</strong></div>
+<div class="area"><small>Al Reem Island · apartments</small><strong>+17%</strong><span>5,100 sales in 2025, up 75%</span></div>
+<div class="area"><small>Yas Island · villas</small><strong>+17%</strong></div>
+<div class="area"><small>Saadiyat Island · villas</small><strong>+13%</strong></div>
+</div>
+<p class="src">Source: Cavendish Maxwell, Abu Dhabi Residential Market Performance 2025.</p></div>
+</div>
+<div class="cards"><article class="card"><div><h4>Marlin</h4><small>Reportage · Al Reem Island</small><p>Apartments and penthouses in Shams Abu Dhabi; phase 2 launched February 2025.</p></div></article><article class="card"><div><h4>Reportage Village Khalifa City</h4><small>Reportage · Khalifa City</small><p>Three-bedroom homes in a new village community.</p></div></article><article class="card"><div><h4>Fahid Island</h4><small>Aldar · between Yas and Saadiyat</small><p>A new island with an 11 km coastline, more than 6,000 homes and a development value above AED 40 billion. Launched June 2025.</p></div></article><article class="card"><div><h4>Marsa Al Saadiyat</h4><small>Aldar · Saadiyat Island</small><p>A AED 100 billion waterfront destination across 6.4 million sq m.</p></div></article><article class="card"><div><h4>Saadiyat Lagoons</h4><small>Aldar · Saadiyat Island</small><p>A villa community on Saadiyat, launched in phases.</p></div></article><article class="card"><div><h4>Saadiyat Cultural District</h4><small>Saadiyat Island</small><p>Luxury apartments averaging AED 4.66 million in the first half of 2025.</p></div></article><article class="card"><div><h4>Gardenia Bay</h4><small>Aldar · Yas Island</small><p>The most sought-after luxury off-plan apartment project in Abu Dhabi in 2025.</p></div></article><article class="card"><div><h4>Manarat Living</h4><small>Saadiyat Island</small><p>Luxury apartments that drew strong buyer demand in 2025.</p></div></article><article class="card"><div><h4>Yas Bay</h4><small>Yas Island</small><p>One of the most sought-after luxury apartment projects on the island.</p></div></article></div>
+</div>
+</section>
+
+<section class="band" id="dubai">
+<div class="wrap">
+<h2>Dubai</h2>
+<p class="lead">The UAE's largest market, and 2025 was its fifth record year in a row. Established communities have nearly doubled in asking price since 2021.</p>
+<div class="loc"><a href="https://maps.google.com/?q=Palm+Jumeirah+Dubai">Palm Jumeirah on the map</a><a href="https://maps.google.com/?q=Dubai+Hills+Estate">Dubai Hills Estate</a><a href="https://maps.google.com/?q=Business+Bay+Dubai">Business Bay</a><a href="https://maps.google.com/?q=Jumeirah+Village+Circle">JVC</a></div>
+<div class="em">
+<div><h3>Total transaction value, AED bn</h3>
+<div class="rows">
+<div class="row"><span>2022</span><i><span style="width:58%"></span></i><em>528</em></div>
+<div class="row"><span>2023</span><i><span style="width:69%"></span></i><em>634</em></div>
+<div class="row"><span>2024</span><i><span style="width:83%"></span></i><em>761</em></div>
+<div class="row now"><span>2025</span><i><span style="width:100%"></span></i><em>917 · +74%</em></div>
+</div>
+<p class="src">Source: Dubai Land Department.</p></div>
+<div><h3>Advertised price per sq ft, May 2021 to April 2026</h3>
+<div class="areas">
+<div class="area"><small>Jumeirah Islands</small><strong>+153%</strong><span>AED 1,523 → 3,844</span></div>
+<div class="area"><small>Dubai Hills Estate</small><strong>+87%</strong></div>
+<div class="area"><small>Jumeirah Village Circle</small><strong>+84%</strong><span>AED 827 → 1,521</span></div>
+<div class="area"><small>Palm Jumeirah</small><strong>+83%</strong><span>AED 2,452 → 4,471</span></div>
+<div class="area"><small>Business Bay</small><strong>+78%</strong></div>
+<div class="area"><small>Downtown Dubai</small><strong>+64%</strong></div>
+</div>
+<p class="src">Source: Bayut Property Price Index (asking prices, not sale prices).</p></div>
+</div>
+<h3 style="font-size:22px;margin-top:44px">Featured Dubai projects</h3><div class="cards"><article class="card"><div><h4>Burj Binghatti Jacob &amp; Co Residences</h4><small>Binghatti · Business Bay</small><p>A 104-floor branded residential tower; a penthouse here sold for about AED 550 million in 2025.</p></div></article><article class="card"><div><h4>Burj Azizi</h4><small>Azizi · Sheikh Zayed Road</small><p>Planned as the world's second-tallest skyscraper, at 131 storeys.</p></div></article><article class="card"><div><h4>Tilal Al Ghaf</h4><small>Majid Al Futtaim · Dubailand</small><p>A 3 million sq m community of 6,500 homes around a swimmable crystal lagoon.</p></div></article><article class="card"><div><h4>Azizi Riviera</h4><small>Azizi · MBR City</small><p>A waterfront community of 75 buildings and about 16,000 residences, now in its final handover phase.</p></div></article><article class="card"><div><h4>Samana Ocean Pearl</h4><small>Samana · Dubai Islands</small><p>Samana's first waterfront project; every unit has a private pool.</p></div></article><article class="card"><div><h4>Emaar's new AED 200bn masterplan</h4><small>Emaar · Dubai</small><p>Announced June 2026: more than 4.5 million sq m of floor area, for nearly 150,000 residents.</p></div></article><article class="card"><div><h4>Palm Central Private Residences</h4><small>Nakheel · Palm Jebel Ali</small><p>Resort-style residences on Palm Jebel Ali, launched October 2025.</p></div></article><article class="card"><div><h4>Bay Estate, Dubai Islands</h4><small>Nakheel · Dubai Islands</small><p>A gated waterfront community of about 360 three- and four-bedroom homes.</p></div></article><article class="card"><div><h4>Palm Springs</h4><small>Nakheel · next to Palm Jebel Ali</small><p>A 3.8 million sq m community planned for about 50,000 residents, unveiled November 2026.</p></div></article><article class="card"><div><h4>The Valley</h4><small>Emaar</small><p>More than 1,930 off-plan villa and townhouse sales in 2025, second only to DAMAC Islands.</p></div></article><article class="card"><div><h4>DAMAC Islands</h4><small>DAMAC</small><p>The top area for off-plan villas in 2025, with 5,458 sales transactions.</p></div></article><article class="card"><div><h4>Palm Jebel Ali</h4><small>Nakheel</small><p>The new palm island; a key driver of off-plan sales above AED 10 million.</p></div></article><article class="card"><div><h4>Dubai Creek Harbour</h4><small>Emaar</small><p>A top choice for luxury off-plan apartments; average price about AED 2.73 million in 2025.</p></div></article><article class="card"><div><h4>Dubai Hills Estate</h4><small>Emaar</small><p>Average price about AED 3.85 million, and the third-largest stock of US$1 million+ homes in Dubai.</p></div></article><article class="card"><div><h4>Sobha Hartland</h4><small>Sobha Realty</small><p>A top luxury neighbourhood for off-plan apartments in the first half of 2025.</p></div></article></div><p class="src">Sources: Cavendish Maxwell, Bayut, dubizzle, Knight Frank, Metropolitan, Arabian Business.</p>
+</div>
+</section>
+
+<section class="band" id="sharjah">
+<div class="wrap">
+<h2>Sharjah</h2>
+<p class="lead">Sharjah's trading value has nearly tripled since 2022, led by master-planned family communities and wider freehold access for foreign buyers.</p>
+<div class="loc"><a href="https://maps.google.com/?q=Aljada+Sharjah">Aljada on the map</a><a href="https://maps.google.com/?q=Muwaileh+Sharjah">Muwaileh</a><a href="https://maps.google.com/?q=Al+Zahia+Sharjah">Al Zahia</a></div>
+<div class="em">
+<div><h3>Total trading value, AED bn</h3>
+<div class="rows">
+<div class="row"><span>2022</span><i><span style="width:37%"></span></i><em>24</em></div>
+<div class="row"><span>2023</span><i><span style="width:41%"></span></i><em>27.1</em></div>
+<div class="row"><span>2024</span><i><span style="width:61%"></span></i><em>40</em></div>
+<div class="row now"><span>2025</span><i><span style="width:100%"></span></i><em>65.6 · +173%</em></div>
+</div>
+<p class="src">Source: Sharjah Real Estate Registration Department.</p></div>
+<div><h3>Where demand is</h3>
+<div class="areas">
+<div class="area"><small>Muwailih Commercial</small><strong>AED 3.5bn</strong><span>2,898 transactions, first half of 2025</span></div>
+<div class="area"><small>Al Nahda · apartments</small><strong>+21%</strong><span>price change in 2025</span></div>
+<div class="area"><small>Muwaileh · apartments</small><strong>AED 994</strong><span>per sq ft in 2025, up 4%</span></div>
+<div class="area"><small>Average rents</small><strong>+33%</strong><span>Jan 2025 to Jan 2026</span></div>
+</div>
+<p class="src">Sources: Sharjah Real Estate Registration Department; Bayut Sharjah Market Report 2025; Property Finder.</p></div>
+</div>
+<div class="cards"><article class="card"><div><h4>Masaar 3</h4><small>Arada · Tilal City</small><p>A forest-themed community of 4,000 homes. Masaar 2 sold all 2,000 homes within three hours of launch.</p></div></article><article class="card"><div><h4>Hayyan</h4><small>Alef Group · Barashi</small><p>An AED 3.5 billion villa and townhouse community; final-phase contracts awarded in 2026.</p></div></article><article class="card"><div><h4>Seef Residences</h4><small>Alef Group · Al Khan</small><p>An AED 1.2 billion waterfront project launched in October 2026.</p></div></article><article class="card"><div><h4>Al Mamsha</h4><small>Alef Group · Muwaileh</small><p>A walkable community whose buildings are being handed over in stages.</p></div></article><article class="card"><div><h4>Aljada</h4><small>Arada</small><p>A 24 million sq ft master community planned for 25,000 homes, and one of Sharjah's top three areas for apartment buyers in 2025.</p></div></article><article class="card"><div><h4>Al Zahia, Hayyan and Masaar</h4><small>Villa communities</small><p>Top performers in both new and resale villa sales.</p></div></article><article class="card"><div><h4>Muwaileh and Al Mamsha</h4><small>Muwailih Commercial</small><p>The busiest area by transaction value: AED 3.5bn in the first half of 2025.</p></div></article></div>
+</div>
+</section>
+
+<section class="band" id="rak">
+<div class="wrap">
+<h2>Ras Al Khaimah</h2>
+<p class="lead">The announcement of Wynn Al Marjan Island in 2022, the region's first integrated resort, put Ras Al Khaimah on international investors' lists. Al Marjan Island was the top area by transaction value in both 2024 and 2025.</p>
+<div class="loc"><a href="https://maps.google.com/?q=Al+Marjan+Island+Ras+Al+Khaimah">Al Marjan Island on the map</a><a href="https://maps.google.com/?q=Al+Hamra+Village+Ras+Al+Khaimah">Al Hamra Village</a><a href="https://maps.google.com/?q=Mina+Al+Arab+Ras+Al+Khaimah">Mina Al Arab</a></div>
+<div class="em">
+<div><h3>2025 at a glance</h3>
+<div class="areas">
+<div class="area"><small>Transactions value</small><strong>AED 18bn+</strong><span>up 25% on 2024</span></div>
+<div class="area"><small>Top area by value</small><strong>Al Marjan</strong><span>in both 2024 and 2025</span></div>
+</div>
+<p class="src">Source: Ras Al Khaimah Municipality, Lands and Properties Sector annual report.</p></div>
+<div><h3>Price change</h3>
+<div class="areas">
+<div class="area"><small>Apartments · 2025</small><strong>+13.4%</strong><span>year on year</span></div>
+<div class="area"><small>Villas · 2025</small><strong>+9.7%</strong><span>year on year</span></div>
+<div class="area"><small>New apartments · since 2021</small><strong>~+128%</strong><span>primary sale prices</span></div>
+<div class="area"><small>New villas · since 2021</small><strong>~+73%</strong><span>primary sale prices</span></div>
+</div>
+<p class="src">Sources: Cavendish Maxwell, Ras Al Khaimah Residential Market Performance 2025; industry data reported by Khaleej Times.</p></div>
+</div>
+<div class="cards"><article class="card"><div><h4>Mina and Hayat Island</h4><small>RAK Properties · Mina Al Arab</small><p>A beachfront master plan already home to Anantara and InterContinental resorts, with a Four Seasons hotel coming.</p></div></article><article class="card"><div><h4>Cape Hayat</h4><small>RAK Properties · Hayat Island</small><p>678 apartments, from studios to four-bedroom penthouses, near the Anantara resort.</p></div></article><article class="card"><div><h4>Playa Del Sol</h4><small>Ellington · Al Marjan Island</small><p>Beachfront residences on Al Marjan Island.</p></div></article><article class="card"><div><h4>RAK Central</h4><small>Marjan</small><p>A new district built in phases, scheduled for completion by 2030.</p></div></article><article class="card"><div><h4>Wynn Al Marjan Island</h4><small>Wynn Resorts · Al Marjan Island</small><p>The region's first integrated resort, due to open in 2027. Al Marjan Island rents rose 62% from April 2023 to April 2025.</p></div></article><article class="card"><div><h4>Al Hamra Village</h4><small>Al Hamra</small><p>An established golf and beachfront community with ready homes.</p></div></article><article class="card"><div><h4>Mina Al Arab</h4><small>Mina Al Arab</small><p>A waterfront community among the most sought-after areas in the emirate.</p></div></article></div>
+</div>
+</section>
+
+<section class="band" id="uaq">
+<div class="wrap">
+<h2>Umm Al Quwain</h2>
+<p class="lead">The UAE's newest frontier: a quiet coastal emirate between Ajman and Ras Al Khaimah, with lagoons and mangroves and new large-scale waterfront projects. Entry prices are still below Dubai's.</p>
+<div class="loc"><a href="https://maps.google.com/?q=Al+Raudah+Umm+Al+Quwain">Al Raudah on the map</a><a href="https://maps.google.com/?q=Al+Siniya+Island+Umm+Al+Quwain">Al Siniya Island</a></div>
+<div class="em">
+<div><h3>Featured: AMRA by Citi Developers</h3>
+<div class="areas">
+<div class="area"><small>Concept</small><strong>Wellness</strong><span>Fully furnished, serviced residences in the protected Blue Carbon Zone</span></div>
+<div class="area"><small>Launch price</small><strong>AED 690k</strong><span>1 to 4 bedrooms · three sea-facing towers</span></div>
+<div class="area"><small>Payment plan</small><strong>70 / 30</strong><span>30% across 3 years after handover</span></div>
+<div class="area"><small>Handover</small><strong>Q4 2028</strong><span>Al Raudah, Umm Al Quwain</span></div>
+</div>
+<p class="src">Project details as published at launch; ask me for current availability and prices.</p></div>
+<div><h3>Why Umm Al Quwain now</h3>
+<ul class="proj" style="margin-top:0;grid-template-columns:minmax(0,1fr)">
+<li><b>About 18% below Dubai</b> · average property value, from Property Finder listings (July 2025)</li>
+
+<li><b>Between Dubai and Ras Al Khaimah</b> · about 30 minutes from Dubai airport</li>
+</ul></div>
+</div>
+<div class="cards"><article class="card"><div><h4>Anantara Siniya Island</h4><small>Sobha Realty · Siniya Island</small><p>125 hotel keys and 125 Anantara-branded residences, opening in 2030.</p></div></article><article class="card"><div><h4>Sobha AquaCrest</h4><small>Sobha Realty · Downtown UAQ</small><p>The second residential cluster in the US$20 billion Downtown UAQ master plan.</p></div></article><article class="card"><div><h4>AMRA</h4><small>Citi Developers · Al Raudah</small><p>Wellness-led, fully serviced residences in three sea-facing towers. Handover Q4 2028.</p></div></article><article class="card"><div><h4>Sobha Siniya Island</h4><small>Sobha Realty with UAQ Properties</small><p>Sobha's first project in Umm Al Quwain: 500 villas and 7,000 apartments in its first phase, with a golf course.</p></div></article><article class="card"><div><h4>Downtown Umm Al Quwain</h4><small>Sobha Realty with UAQ Properties</small><p>A new master-planned city of about 25 million sq ft.</p></div></article></div>
+</div>
+</section>
+
+<section class="band" id="ajman">
+<div class="wrap">
+<h2>Ajman</h2>
+<p class="lead">The smallest emirate is one of the most affordable ways into UAE property, with freehold zones open to all nationalities and new waterfront projects.</p>
+<div class="loc"><a href="https://maps.google.com/?q=Al+Zorah+Ajman">Al Zorah on the map</a></div>
+<div class="areas" style="margin-top:24px;max-width:420px"><div class="area"><small>2025 transaction value</small><strong>AED 25bn+</strong><span>passed by November 2025</span></div></div>
+<p class="src">Source: The National, citing Ajman's Department of Land and Real Estate Regulation.</p>
+<div class="cards"><article class="card"><div><h4>Al Zorah</h4><small>Al Zorah Development</small><p>A coastal freehold and free-zone area declared by Amiri decree in 2008, with golf, beach and marina living.</p></div></article><article class="card"><div><h4>Gateway Porto Al Zorah</h4><small>Al Zorah Development · Al Zorah</small><p>Apartments and duplexes, freehold, with delivery scheduled for December 2026.</p></div></article><article class="card"><div><h4>Tiger Downtown Ajman</h4><small>Tiger Properties · Al Aaliya</small><p>A US$10 billion waterfront mixed-use city, launched in December 2025.</p></div></article></div>
+</div>
+</section>
+<style>
+.ag{display:flex;flex-direction:column;gap:26px;margin-top:28px}
+.ag h3{font-size:22px;color:var(--olive);margin-bottom:12px}
+.agl{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.agl a{display:block;text-decoration:none;background:var(--panel);border:1px solid var(--line);padding:18px 20px;min-height:44px}
+.agl a:hover{border-color:var(--goldbg)}
+.agl b{display:block;color:var(--ink);font-size:18px;font-weight:600}
+.agl span{display:block;color:var(--mute);font-size:14px;margin-top:4px}
+.agl em{display:block;font-style:normal;color:var(--gold);font-size:13px;font-weight:600;margin-top:8px}
+</style>
+<section class="band" id="areas">
+<div class="wrap">
+<h2>Area guides</h2>
+<p class="lead">Detailed guides to the areas I focus on: what each one offers, the latest figures with sources, and the projects there.</p>
+<div class="ag"><div><h3>Abu Dhabi</h3><div class="agl"><a href="area-hudayriyat.html"><b>Hudayriyat Island</b><span>A sports and beach island opposite Al Bateen, opening to buyers of all nationalities.</span><em>Read the guide</em></a><a href="area-ramhan.html"><b>Ramhan Island</b><span>A natural island of waterfront villas, linked by bridge to Al Jubail Island.</span><em>Read the guide</em></a><a href="area-al-reem.html"><b>Al Reem Island</b><span>Abu Dhabi's busiest apartment market, next to the city centre.</span><em>Read the guide</em></a><a href="area-saadiyat.html"><b>Saadiyat Island</b><span>Abu Dhabi's cultural island and its most expensive apartment address.</span><em>Read the guide</em></a></div></div><div><h3>Dubai</h3><div class="agl"><a href="area-dubai-south.html"><b>Dubai South</b><span>The city growing around what is planned to be the world's largest airport.</span><em>Read the guide</em></a><a href="area-downtown-dubai.html"><b>Downtown Dubai</b><span>Home to Burj Khalifa and Dubai Mall, and one of Dubai's priciest addresses.</span><em>Read the guide</em></a><a href="area-business-bay.html"><b>Business Bay</b><span>Homes and offices along the canal, next to Downtown.</span><em>Read the guide</em></a><a href="area-dubailand.html"><b>Dubailand</b><span>Dubai's largest family district, with villas, lagoons and new master communities.</span><em>Read the guide</em></a><a href="area-arjan.html"><b>Arjan</b><span>An affordable, high-yield apartment district beside Miracle Garden.</span><em>Read the guide</em></a><a href="area-motor-city.html"><b>Motor City</b><span>A green, established community around the Dubai Autodrome.</span><em>Read the guide</em></a><a href="area-jumeirah.html"><b>Jumeirah 1 and 2</b><span>Dubai's original beachfront, now home to La Mer and ultra-luxury villas.</span><em>Read the guide</em></a><a href="area-meydan.html"><b>Meydan</b><span>The racecourse district of MBR City, between Downtown and Al Ain Road.</span><em>Read the guide</em></a></div></div><div><h3>Sharjah</h3><div class="agl"><a href="area-al-zahia.html"><b>Al Zahia</b><span>Sharjah's gated family community by Majid Al Futtaim.</span><em>Read the guide</em></a><a href="area-aljada.html"><b>Aljada</b><span>Arada's AED 35 billion city-within-a-city, built in phases.</span><em>Read the guide</em></a><a href="area-muwaileh.html"><b>Muwaileh</b><span>Sharjah's busiest area by transaction value.</span><em>Read the guide</em></a></div></div></div>
+</div>
+</section>
+<style>
+.devs{display:flex;flex-direction:column;gap:30px;margin-top:32px}
+.devs h3{font-size:22px;color:var(--olive);margin-bottom:12px}
+.dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:0 28px}
+.dl div{border-top:1px solid var(--line);padding:14px 0}
+.dl b{display:block;font-size:17px;color:var(--gold);font-weight:600}
+.dl p{margin:4px 0 0;font-size:15px;color:var(--mute)}
+</style>
+<section class="band" id="developers">
+<div class="wrap">
+<h2>The developers behind the projects</h2>
+<p class="lead">Who builds matters as much as where. These are the main developers I follow in each emirate, with their flagship projects.</p>
+<div class="devs"><div><h3>Abu Dhabi</h3><div class="dl"><div><b>Aldar</b><p>Fahid Island, Marsa Al Saadiyat, Saadiyat Lagoons, Gardenia Bay. Also investing in Sharjah and Ras Al Khaimah.</p></div><div><b>Reportage</b><p>Founded in Abu Dhabi in 2014. AED 9.6 billion in sales in 2025, up 90%. Marlin, Plaza in Masdar City, Perla in Yas Bay.</p></div></div></div><div><h3>Dubai</h3><div class="dl"><div><b>Emaar</b><p>Downtown Dubai, Dubai Hills Estate, Dubai Creek Harbour, The Valley, and a new AED 200 billion masterplan.</p></div><div><b>Nakheel · Dubai Holding</b><p>Palm Jumeirah, Palm Jebel Ali, Dubai Islands, Palm Springs.</p></div><div><b>Meraas · Dubai Holding</b><p>City Walk, Bluewaters, Port de La Mer, The Acres, Nad Al Sheba Gardens.</p></div><div><b>Binghatti</b><p>Branded towers with Bugatti, Mercedes-Benz and Jacob &amp; Co. Nearly 12,000 units sold in 2025.</p></div><div><b>Samana</b><p>Known for apartments with private pools; a top-five off-plan seller in Dubai in the first half of 2025.</p></div><div><b>Azizi</b><p>Burj Azizi, Azizi Riviera in MBR City, Azizi Venice in Dubai South.</p></div><div><b>DAMAC</b><p>DAMAC Islands, the top area for off-plan villa sales in 2025.</p></div><div><b>Sobha Realty</b><p>Sobha Hartland in Dubai, plus Siniya Island and Downtown UAQ.</p></div><div><b>Majid Al Futtaim</b><p>Tilal Al Ghaf and Ghaf Woods in Dubai, Al Zahia in Sharjah.</p></div></div></div><div><h3>Sharjah</h3><div class="dl"><div><b>Arada</b><p>Aljada (25,000 homes) and Masaar, the forest community in Tilal City.</p></div><div><b>Alef Group</b><p>Al Mamsha, Hayyan, Seef Residences and Olfah.</p></div></div></div><div><h3>Ras Al Khaimah</h3><div class="dl"><div><b>RAK Properties</b><p>Mina Al Arab and Hayat Island, with Anantara and InterContinental resorts.</p></div><div><b>Marjan</b><p>Master developer of Al Marjan Island and RAK Central.</p></div><div><b>Ellington, Aldar, Emaar</b><p>Leading developers from other emirates now building in Ras Al Khaimah.</p></div></div></div><div><h3>Umm Al Quwain</h3><div class="dl"><div><b>Sobha Realty with UAQ Properties</b><p>Sobha Siniya Island and Downtown UAQ.</p></div><div><b>Citi Developers</b><p>AMRA, the wellness residences in the Blue Carbon Zone.</p></div><div><b>Deyaar</b><p>Its first major residential project in Umm Al Quwain, on the beachfront.</p></div></div></div><div><h3>Ajman</h3><div class="dl"><div><b>Al Zorah Development</b><p>The Al Zorah freehold coast: Gateway Porto, Sealine Residence, Seaside Hills.</p></div><div><b>Tiger Properties</b><p>Tiger Downtown Ajman, a US$10 billion waterfront city.</p></div></div></div></div>
+</div>
+</section>
+<style>
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:28px;background:var(--panel);border:1px solid var(--goldbg);padding:clamp(18px,3vw,32px)}
+.form label{display:flex;flex-direction:column;gap:6px;font-size:14px;color:var(--mute);font-weight:500}
+.form input,.form select,.form textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);padding:12px;min-height:48px;border-radius:0}
+.form input:focus-visible,.form select:focus-visible,.form textarea:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
+.form .wide{grid-column:1/-1}
+.form .go{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px}
+.form .go p{margin:0;font-size:13px;color:var(--faint);flex:1 1 260px}
+.faq{margin-top:28px;border-top:1px solid var(--line)}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer;padding:18px 0;font-size:18px;font-weight:600;color:var(--ink);min-height:44px;list-style-position:inside}
+.faq summary:hover{color:var(--gold)}
+.faq p{margin:0 0 18px;color:var(--mute);max-width:820px}
+</style>
+<section class="band" id="shortlist">
+<div class="wrap">
+<h2>Get a shortlist made for you</h2>
+<p class="lead">Tell me what you're looking for. I'll reply on WhatsApp with the areas and projects that fit, and the data behind each one.</p>
+<form class="form" id="sl" data-greet="Hi Diaa, I&#x27;d like a property shortlist." data-lab='[&quot;Name&quot;, &quot;Budget&quot;, &quot;Goal&quot;, &quot;Emirate&quot;, &quot;Timeline&quot;, &quot;Note&quot;]'>
+<label for="sl-name">Your name<input id="sl-name" name="name" autocomplete="name"></label>
+<label for="sl-budget">Budget<select id="sl-budget" name="budget"><option>Under AED 1 million</option><option>AED 1 to 2 million</option><option>AED 2 to 5 million (Golden Visa range)</option><option>Above AED 5 million</option></select></label>
+<label for="sl-goal">Your goal<select id="sl-goal" name="goal"><option>Rental income</option><option>Capital growth</option><option>Golden Visa</option><option>A home to live in</option></select></label>
+<label for="sl-em">Preferred emirate<select id="sl-em" name="emirate"><option>Any emirate</option><option>Abu Dhabi</option><option>Dubai</option><option>Sharjah</option><option>Ras Al Khaimah</option><option>Umm Al Quwain</option><option>Ajman</option></select></label>
+<label for="sl-time">When do you plan to buy?<select id="sl-time" name="timeline"><option>Within 3 months</option><option>3 to 6 months</option><option>6 to 12 months</option><option>Just researching</option></select></label>
+<label for="sl-note" class="wide">Anything else (optional)<textarea id="sl-note" name="note" rows="3"></textarea></label>
+<div class="go"><a class="btn solid wa" id="sl-go" href="https://wa.me/971585885603">Send on WhatsApp</a><p>Nothing is stored on this page. The button opens WhatsApp with your message ready, and you decide whether to send it.</p></div>
+</form>
+</div>
+</section>
+<section class="band" id="faq">
+<div class="wrap">
+<h2>Questions investors ask me</h2>
+<div class="faq"><details><summary>Can foreigners buy property in the UAE?</summary><p>Yes, in designated freehold areas. Most of the areas and projects on this page are freehold zones open to all nationalities. I'll confirm the ownership type for every project I send you.</p></details><details><summary>Off-plan or ready: which is better?</summary><p>Off-plan means buying before completion, usually with a payment plan spread over construction. Ready property can be rented out or lived in straight away. In Dubai, off-plan projects must be registered with an escrow account before they can be marketed, which protects buyers' payments.</p></details><details><summary>Can property get me residency?</summary><p>Yes. Property worth AED 2 million or more can qualify for the 10-year Golden Visa, and Dubai also offers a 2-year property investor visa. See the residency section above for the details.</p></details><details><summary>Are returns guaranteed?</summary><p>No. No one can guarantee rental income or price growth. What I can give you is the official data on where the market has been moving, so you can make your own decision.</p></details><details><summary>How do we start?</summary><p>Send me your budget, your goal and your timeline using the form above or on WhatsApp. I'll come back with a shortlist and the numbers behind it.</p></details></div>
+</div>
+</section>
+<style>
+.follow{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;margin-top:28px}
+.fc{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:20px;align-items:center;background:var(--panel);border:1px solid var(--line);padding:24px}
+.fc h3{font-size:22px;color:var(--gold)}
+.fc p{margin:8px 0 16px;color:var(--mute);font-size:15px}
+.fc img{width:150px;display:block;border:1px solid var(--line)}
+.fc small{display:block;margin-top:10px;font-size:13px;color:var(--faint)}
+@media(max-width:560px){.fc{grid-template-columns:minmax(0,1fr)}.fc img{display:none}.fc small{display:none}}
+</style>
+<section class="band" id="follow">
+<div class="wrap">
+<h2>Follow DFA</h2>
+<p class="lead">Stay close to the market: follow my social media for project news and market updates, and my Google Maps profile for places I know first-hand.</p>
+<div class="follow">
+<div class="fc"><div><h3>All my social media in one place</h3><p>My digital business card, with links to every account where I share projects and market updates.</p><a class="btn solid" href="https://www.bexpo.app/personal/56d1a5eb-6153-4886-a6af-403aa0b83079?add=true">Open my social media</a><small>Or scan the QR code with your phone camera.</small></div><img src="social-card.jpg" alt="QR code card for Diaa's digital business card" loading="lazy"></div>
+<div class="fc"><div><h3>Google Maps Local Guide · Level 9</h3><p>My reviews, photos and places across the UAE. Follow my profile, and if we've worked together, I'd value your review.</p><a class="btn ghost" href="https://maps.app.goo.gl/RWM5CMoF7ZDQiZyz7">Open my Google Maps profile</a><small>Or scan the QR code with your phone camera.</small></div><img src="gmaps-card.jpg" alt="QR code card for Diaa's Google Maps Local Guide profile" loading="lazy"></div>
+</div>
+</div>
+</section>
+<style>
+.contact{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px;align-items:center}
+@media(max-width:820px){.contact{grid-template-columns:minmax(0,1fr)}}
+.ways{display:flex;flex-direction:column;gap:12px}
+.ways a{display:flex;flex-direction:column;justify-content:center;min-height:72px;padding:14px 20px;background:var(--panel);border:1px solid var(--line);text-decoration:none;color:var(--ink)}
+.ways a small{font-size:13px;color:var(--olive);font-weight:600}.ways a span{font-size:18px}
+</style>
+<section class="band" id="contact">
+<div class="wrap contact">
+<div><h2>Let's look at the numbers together</h2>
+<p class="lead">Tell me your budget, your goal and your timeline. I'll come back with the areas and projects that fit, and the data behind each one.</p><img src="logo.jpg" alt="DFA Business Development logo" style="width:100%;max-width:420px;aspect-ratio:640/359;object-fit:cover;display:block;margin-top:28px"></div>
+<div class="ways">
+<a class="wa" href="https://wa.me/971585885603?text=Hi%20Diaa%2C%20I%27d%20like%20to%20talk%20about%20UAE%20property."><small>WhatsApp</small><span>+971 58 588 5603</span></a>
+<a href="mailto:diaa.raya1@outlook.com"><small>Email</small><span>diaa.raya1@outlook.com</span></a>
+</div>
+</div>
+</section>
+</main>
+
+<style>
+footer{border-top:1px solid var(--line);padding:40px 0 56px;font-size:13px;color:var(--faint)}
+footer h3{font-family:Inter,sans-serif;font-size:14px;font-weight:600;color:var(--mute);margin:0 0 10px}
+footer ul{margin:0 0 28px;padding-left:18px;columns:2 320px;column-gap:32px}
+footer li{margin-bottom:6px;break-inside:avoid}
+footer a{color:var(--mute)}
+</style>
+<footer>
+<div class="wrap">
+<h3>Sources</h3>
+<ul>
+<li><a href="https://www.zawya.com/en/press-release/companies-news/reportage-properties-participates-in-abu-dhabi-infrastructure-summit-2026-bfzhdn1m">Reportage, 2025 sales</a></li><li><a href="https://gulfnews.com/business/property/binghatti-reports-strong-2025-performance-with-nearly-12000-units-sold-1.500309763">Binghatti, 2025 sales</a></li><li><a href="https://mena.entrepreneur.com/growth-strategies/samana-developers-becomes-fifth-highest-off-plan-seller-in/494583">Samana, H1 2025 ranking</a></li><li><a href="https://www.albawaba.com/business/pr/azizi-developments-celebrates-handover-1611295">Azizi Riviera</a></li><li><a href="https://www.thenationalnews.com/business/property/dubai-s-majid-al-futtaim-makes-residential-debut-with-dh14bn-mega-community-1.723064">Majid Al Futtaim, Tilal Al Ghaf</a></li><li><a href="https://www.albawaba.com/business/pr/meraas-awards-aed-440-million-contract-1616744">Meraas portfolio</a></li><li><a href="https://www.wam.ae/en/article/bjzgk16-aldar-unveils-aed-fahid-island-abu-dhabi's-first">Aldar, Fahid Island (WAM)</a></li><li><a href="https://www.zawya.com/en/economy/gcc/aldar-unveils-aed100bln-abu-dhabi-mega-waterfront-development-405656">Aldar, Marsa Al Saadiyat</a></li><li><a href="https://uae.emaar.com/en/press-release-listing/emaar-prepares-to-unveil-its-most-ambitious-masterplan-ever-in-heart-of-dubai">Emaar, AED 200bn masterplan</a></li><li><a href="https://mediaoffice.ae/en/news/2025/october/29-10/nakheel-unveils-palm-central-private-residences">Nakheel, Palm Central (Dubai Media Office)</a></li><li><a href="https://www.zawya.com/en/press-release/nakheel-unveils-palm-springs-a-new-sustainable-community-beside-palm-jebel-ali-2144643">Nakheel, Palm Springs</a></li><li><a href="https://www.wam.ae/en/article/c2u6pi7-alef-group-launches-aed12-billion-seef-residences">Alef Group, Seef Residences (WAM)</a></li><li><a href="https://www.khaleejtimes.com/business-technology-review/sharjah-real-estate-boom-transforming-urban-living-with-sustainable-projects">Arada, Masaar</a></li><li><a href="https://www.khaleejtimes.com/uae/ras-al-khaimah-decoding-the-rise-of-the-emirate">RAK Properties, Mina Al Arab</a></li><li><a href="https://www.wam.ae/en/article/c2k2ca1-uaq-witnesses-groundbreaking-ceremony-for-new">Anantara Siniya Island (WAM)</a></li><li><a href="https://www.khaleejtimes.com/business/property/sobha-realty-unveils-aquacrest-in-downtown-uaq-development">Sobha AquaCrest, Downtown UAQ</a></li><li><a href="https://www.thenationalnews.com/business/2025/12/13/ajman-property-demand-surges-with-annual-transactions-hitting-dh25bn-by-november">Ajman transactions 2025 (The National)</a></li><li><a href="https://www.khaleejtimes.com/business/property/tiger-properties-launches-tiger-downtown-ajman-with-10-billion-investment">Tiger Downtown Ajman</a></li><li><a href="https://gdrfad.gov.ae/en/node/13914">GDRFA Dubai, Golden residence for investors</a></li><li><a href="https://www.middleeastbriefing.com/news/?p=6421">Dubai 2-year property investor visa update, 2026</a></li><li><a href="https://metropolitan.realestate/media/news/dubai-dld-gdrfa-mou-unified-property-residency-2026/">DLD and GDRFA unified property residency, 2026</a></li>
+<li><a href="https://dubailand.gov.ae/en/open-data/research/dubai-real-estate-market-annual-data-review-2025">Dubai Land Department, Annual Data Review 2025</a></li>
+<li><a href="https://www.mediaoffice.ae/en/news/2023/january/16-01/dubais-annual-real">Dubai Media Office, 2022 results</a> · <a href="https://mediaoffice.ae/en/news/2024/february/07-02/dubai-land-department-marks-strongest-performance">2023 results</a></li>
+<li><a href="https://gulfnews.com/business/property/dubai-property-market-closes-2025-with-record-dh6825-billion-in-sales-1.500396068">Gulf News, Dubai 2024 and 2025 totals</a></li>
+<li><a href="https://gulfnews.com/business/property/dubai-property-values-nearly-doubled-in-top-communities-since-2021-1.500571960">Bayut Property Price Index via Gulf News</a></li>
+<li><a href="https://www.mediaoffice.abudhabi/en/infrastructure/abu-dhabi-real-estate-centre-records-44-percent-increase-reaching-aed142bn-in-transactions-in-2025/">Abu Dhabi Real Estate Centre, 2025 results</a></li>
+<li><a href="https://www.mediaoffice.abudhabi/en/economy/abu-dhabi-real-estate-centre-records-24percent-growth-in-real-estate-transactions-valued-at-aed96bn-in-2024">ADREC, 2024 results</a> · <a href="https://wam.ae/en/article/b28mffu-adrec-reports-aed871-billion-real-estate">2023 results</a></li>
+<li><a href="https://www.khaleejtimes.com/business/abu-dhabi-property-deals-top-dh155-billion-beat-2025s-full-year-total-in-8-months">ADREC, January to August 2026</a></li>
+<li><a href="https://www.zawya.com/en/press-release/companies-news/abu-dhabi-residential-property-market-delivers-record-breaking-year-as-sales-top-aed732bln-cavendish-maxwell-ku9e9kwn">Cavendish Maxwell, Abu Dhabi 2025</a></li>
+<li><a href="https://www.wam.ae/en/article/bybncv4-sharjah-real-estate-hits-record-aed656-billion">Sharjah Real Estate Registration Department, 2025 (WAM)</a></li>
+<li><a href="https://wam.ae/article/b1fg7a2-165-surge-real-estate-investments-sharjah-during">SRERD 2023</a> · <a href="https://www.wam.ae/en/article/hszrgaee-sharjah’s-real-estate-transactions-topped-aed24">SRERD 2022</a></li>
+<li><a href="https://www.bayut.com/mybayut/sharjah-market-report-2025/">Bayut Sharjah Market Report 2025</a></li>
+<li><a href="https://mun.rak.ae/wp-content/uploads/التقرير-العقاري-لتصرفات-قطاع-الأراضي-والأملاك-لعام-2024-2025-in-English.pdf">Ras Al Khaimah Municipality, 2025 real estate report</a></li>
+<li><a href="https://cavendishmaxwell.com/insights/market-reports/residential/ras-al-khaimah-residential-market-performance-2025">Cavendish Maxwell, Ras Al Khaimah 2025</a></li>
+<li><a href="https://www.khaleejtimes.com/business/property/ras-al-khaimah-real-estate-2">Khaleej Times, Ras Al Khaimah prices since 2021</a></li>
+<li><a href="https://www.khaleejtimes.com/kt-network/citi-developers-unveils-amra-the-worlds-first-integrative-wellness-resort">Citi Developers, AMRA launch</a></li>
+<li><a href="https://thenational.shorthandstories.com/uae-property-investment-umm-al-quwain">The National, Umm Al Quwain investment</a></li>
+</ul>
+<p>DFA Business Development provides real estate marketing and market information. Figures are as published by the sources above. Advertised-price indices are asking prices, not completed sale prices. Nothing on this page is financial or legal advice. Property values can fall as well as rise, and past performance does not guarantee future returns.</p>
+<p>© 2026 DFA Business Development · Diaa Abu Rayya · +971 58 588 5603 · diaa.raya1@outlook.com</p>
+</div>
+</footer>
+<script>
+{const f=document.getElementById('sl');const a=document.getElementById('sl-go');
+const lab=JSON.parse(f.dataset.lab),greet=f.dataset.greet;
+const ids=['sl-name','sl-budget','sl-goal','sl-em','sl-time','sl-note'];
+const upd=()=>{const lines=[greet];ids.forEach((id,i)=>{const v=document.getElementById(id).value.trim();if(v)lines.push(lab[i]+': '+v)});a.href='https://wa.me/971585885603?text='+encodeURIComponent(lines.join('\n'))};
+f.addEventListener('input',upd);f.addEventListener('change',upd);f.addEventListener('submit',e=>e.preventDefault());upd();}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
